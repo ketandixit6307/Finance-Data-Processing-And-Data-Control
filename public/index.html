@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow | Smart Data Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="glass-container">
+            <h1 class="premium-title">FinanceFlow</h1>
+            <p class="subtitle">Securely managing your records</p>
+            
+            <form id="auth-form" class="auth-form">
+                <div class="form-group" id="name-group" style="display: none;">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="form-group" id="role-group" style="display: none;">
+                    <label for="role">Role</label>
+                    <select id="role">
+                        <option value="viewer">Viewer (Read Only)</option>
+                        <option value="analyst">Analyst (Summary Access)</option>
+                        <option value="admin">Admin (Full Access)</option>
+                    </select>
+                </div>
+                <button type="submit" id="auth-submit" class="premium-btn">Login</button>
+            </form>
+            <p class="switch-auth">
+                <span id="auth-msg">Don't have an account?</span>
+                <a href="#" id="toggle-auth">Register</a>
+            </p>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" style="display: none;">
+            <nav class="glass-nav">
+                <div class="nav-brand">FinanceFlow</div>
+                <div class="nav-user">
+                    <span id="user-display">Welcome, User</span>
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-content">
+                <!-- Summary Cards -->
+                <div id="summary-cards" class="summary-grid">
+                    <div class="glass-card income">
+                        <h3>Total Income</h3>
+                        <p id="total-income">$0.00</p>
+                    </div>
+                    <div class="glass-card expense">
+                        <h3>Total Expense</h3>
+                        <p id="total-expense">$0.00</p>
+                    </div>
+                    <div class="glass-card balance">
+                        <h3>Net Balance</h3>
+                        <p id="net-balance">$0.00</p>
+                    </div>
+                </div>
+
+                <!-- Add Record Form (Admin Only) -->
+                <div id="admin-actions" class="glass-card" style="display: none;">
+                    <h3>Add New Record</h3>
+                    <form id="record-form" class="record-grid">
+                        <input type="number" id="rec-amount" placeholder="Amount" step="0.01" required>
+                        <select id="rec-type">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <input type="text" id="rec-category" placeholder="Category (e.g. Food, Rent)" required>
+                        <input type="date" id="rec-date">
+                        <input type="text" id="rec-notes" placeholder="Notes (Optional)">
+                        <button type="submit" class="premium-btn small">Add Record</button>
+                    </form>
+                </div>
+
+                <!-- Data Table -->
+                <div class="glass-card table-section">
+                    <div class="table-header">
+                        <h3>Recent Records</h3>
+                        <div class="filters">
+                            <input type="text" id="search-category" placeholder="Search by category...">
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="records-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Notes</th>
+                                    <th class="admin-only">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="records-body">
+                                <!-- Data populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
